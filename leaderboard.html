@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purr Factory Leaderboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="paw-layer" aria-hidden="true"></div>
+
+  <div class="game-shell auth-shell">
+    <header class="game-header">
+      <div class="logo">
+        <span class="logo-paw">🐾</span>
+        <span class="logo-text">Purr Factory</span>
+      </div>
+      <div class="header-right">
+        <a class="btn-pill" href="index.html">Log In Again</a>
+      </div>
+    </header>
+
+    <main class="leaderboard-layout leaderboard-layout-centered">
+      <section class="card auth-card leaderboard-banner status-success" id="leaderboard-banner">
+        <h1 class="card-title">Leaderboard</h1>
+        <p class="page-copy" id="leaderboard-message">Here are the latest stats for Purr Factory.</p>
+      </section>
+
+      <section class="card stats-card">
+        <h2 class="card-title">Your Stats</h2>
+        <div class="leader-grid" id="user-stats"></div>
+      </section>
+
+      <section class="card stats-card">
+        <h2 class="card-title">Top 5 Players</h2>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Email</th>
+                <th>Total Purrs</th>
+                <th>Best Session</th>
+                <th>Avg Session</th>
+                <th>Games</th>
+                <th>Time Played</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/site.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purr Factory Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-player-email="">
+  <div id="paw-layer" aria-hidden="true"></div>
+
+  <div id="toast" class="toast hidden" role="alert" aria-live="polite">
+    <span id="toast-icon"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <div id="help-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Help">
+    <div class="modal-box">
+      <button id="close-help" class="modal-close" aria-label="Close help">✕</button>
+      <h2>📖 How to Play</h2>
+      <p>Welcome to <strong>Purr Factory</strong>! Collect <strong>Purrs</strong> by petting cats, buy upgrades, and unlock achievements on your way to becoming the ultimate Cat Whisperer.</p>
+      <h3>🖱️ Basic Controls</h3>
+      <p>Click the cat in the centre to earn Purrs. Spend Purrs in the Upgrade Shop to increase your click value or unlock auto-petting devices. Watch your combo multiplier and keep the chain alive.</p>
+      <h3>⚡ Combo System</h3>
+      <p>Click rapidly to build a <strong>Combo</strong>. Each combo level multiplies your purrs per click up to x5, and it resets if you stop clicking for 2 seconds.</p>
+      <h3>🛒 Upgrade List</h3>
+      <ul>
+        <li><strong>Ear Scratch</strong> - +1 Purr/click</li>
+        <li><strong>Chin Rub</strong> - +3 Purrs/click</li>
+        <li><strong>Belly Rub</strong> - +8 Purrs/click</li>
+        <li><strong>Full-Body Massage</strong> - +25 Purrs/click</li>
+        <li><strong>Robo-Petter Mk I</strong> - Auto-pets every 2 seconds</li>
+        <li><strong>Robo-Petter Mk II</strong> - Auto-pets every 0.75 seconds</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="game-shell">
+    <header class="game-header">
+      <div class="logo">
+        <span class="logo-paw">🐾</span>
+        <span class="logo-text">Purr Factory</span>
+      </div>
+      <div class="header-right">
+        <div class="global-purr">
+          <span class="gp-num" id="header-purr">0</span>
+          <span class="gp-label">Purrs</span>
+        </div>
+        <button id="help-btn" class="btn-pill" type="button">? Help</button>
+      </div>
+    </header>
+
+    <main id="missing-player" class="auth-layout auth-layout-centered hidden">
+      <section class="card auth-card status-error">
+        <h1 class="card-title">Cannot Start Game</h1>
+        <p class="page-copy">A valid email parameter was not provided, so the game cannot run right now.</p>
+        <a class="btn-pill btn-primary link-button" href="index.html">Return to Login</a>
+      </section>
+    </main>
+
+    <div id="game-content">
+      <section class="card session-banner">
+        <div>
+          <h1 class="session-title">Current Player</h1>
+          <p class="detail-line" id="current-player-email"></p>
+        </div>
+        <form id="quit-form" action="leaderboard.html" method="get" class="quit-form">
+          <input type="hidden" name="email" id="result-email" value="">
+          <input type="hidden" name="session_id" id="result-session-id" value="">
+          <input type="hidden" name="session_purrs" id="result-session-purrs" value="0">
+          <input type="hidden" name="lifetime_purrs" id="result-lifetime-purrs" value="0">
+          <input type="hidden" name="total_clicks" id="result-total-clicks" value="0">
+          <input type="hidden" name="total_upgrades" id="result-total-upgrades" value="0">
+          <input type="hidden" name="achievements_unlocked" id="result-achievements" value="0">
+          <input type="hidden" name="session_seconds" id="result-session-seconds" value="0">
+          <button id="quit-btn" class="btn-pill btn-primary" type="submit">Quit to Leaderboard</button>
+        </form>
+      </section>
+
+      <main class="game-body">
+        <div class="left-col">
+          <section class="card cat-card" aria-label="Click area">
+            <div class="cat-stage">
+              <div class="glow-ring" id="glow-ring"></div>
+              <button id="cat-btn" class="cat-btn" aria-label="Pet the cat" type="button">
+                <img class="kitty-img" id="kitty-img" src="img/sleepyKitty.jpg" alt="Hello Kitty">
+              </button>
+              <div class="combo-badge hidden" id="combo-badge">
+                <span id="combo-text">x1</span>
+                <span class="combo-label">COMBO</span>
+              </div>
+            </div>
+
+            <div class="cat-stats">
+              <div class="cstat">
+                <div class="cstat-val" id="click-val-display">1</div>
+                <div class="cstat-lbl">Purrs / Click</div>
+              </div>
+              <div class="cstat-divider"></div>
+              <div class="cstat">
+                <div class="cstat-val" id="auto-rate-display">Off</div>
+                <div class="cstat-lbl">Auto Rate</div>
+              </div>
+              <div class="cstat-divider"></div>
+              <div class="cstat">
+                <div class="cstat-val" id="combo-val-display">x1</div>
+                <div class="cstat-lbl">Combo</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card score-card" aria-label="Scoreboard">
+            <h2 class="card-title">📊 Scoreboard</h2>
+            <div class="purr-display">
+              <div class="purr-number" id="purr-total">0</div>
+              <div class="purr-unit">Purrs</div>
+            </div>
+            <div class="milestone-block">
+              <div class="milestone-row">
+                <span class="ms-label">Next milestone:</span>
+                <span class="ms-val" id="ms-label">100 Purrs</span>
+              </div>
+              <div class="prog-track">
+                <div class="prog-fill" id="prog-fill"></div>
+                <div class="prog-glow" id="prog-glow"></div>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-pill">
+                <span class="sp-icon">✨</span>
+                <span class="sp-val" id="stat-upgrades">0</span>
+                <span class="sp-lbl">Upgrades</span>
+              </div>
+              <div class="stat-pill">
+                <span class="sp-icon">🏆</span>
+                <span class="sp-val" id="stat-achievements">0</span>
+                <span class="sp-lbl">Achievements</span>
+              </div>
+              <div class="stat-pill">
+                <span class="sp-icon">👆</span>
+                <span class="sp-val" id="stat-clicks">0</span>
+                <span class="sp-lbl">Total Clicks</span>
+              </div>
+            </div>
+            <div class="mood-bar">
+              <span class="mood-lbl">Cat Mood</span>
+              <div class="mood-track" id="mood-track">
+                <div class="mood-fill" id="mood-fill"></div>
+              </div>
+              <span class="mood-emoji" id="mood-emoji">😐</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="right-col">
+          <section class="card shop-card" aria-label="Upgrade shop">
+            <h2 class="card-title">🛒 Upgrade Shop</h2>
+            <div class="shop-list" id="shop-list"></div>
+          </section>
+
+          <section class="card achieve-card" aria-label="Achievements">
+            <h2 class="card-title">🏆 Achievements</h2>
+            <div class="achieve-grid" id="achieve-grid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/site.js"></script>
+  <script src="js/play-page.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
